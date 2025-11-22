@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom';
 const FONT = 'Poppins, sans-serif';
 const CARD_BG = '#FEF9E1';
 const PRIMARY = '#6D2323';
-const DARK_RED = '#6D2323';
+const SECONDARY = '#A31D1D';
 
 const formatDate = (dateString) => new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 const formatTime = (timeString) => new Date(`2000-01-01T${timeString}`).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
@@ -103,8 +103,8 @@ function CalendarCard() {
     <div style={{
       background: '#fff',
       borderRadius: 12,
-      padding: 16,
-      boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+      padding: 20,
+      boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
       fontFamily: FONT,
       width: '100%',
       height: '100%',
@@ -116,7 +116,7 @@ function CalendarCard() {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginBottom: 12
+        marginBottom: 16
       }}>
         <button 
           onClick={handlePrevMonth} 
@@ -124,8 +124,8 @@ function CalendarCard() {
             background: 'none',
             border: 'none',
             cursor: 'pointer',
-            padding: 4,
-            borderRadius: 4,
+            padding: 6,
+            borderRadius: 6,
             color: PRIMARY,
             display: 'flex',
             alignItems: 'center',
@@ -141,11 +141,11 @@ function CalendarCard() {
             e.currentTarget.style.transform = 'scale(1)';
           }}
         >
-          <ChevronLeft size={20} />
+          <ChevronLeft size={22} />
         </button>
         <h3 style={{
           color: PRIMARY,
-          fontSize: 16,
+          fontSize: 18,
           fontWeight: 700,
           margin: 0
         }}>
@@ -157,8 +157,8 @@ function CalendarCard() {
             background: 'none',
             border: 'none',
             cursor: 'pointer',
-            padding: 4,
-            borderRadius: 4,
+            padding: 6,
+            borderRadius: 6,
             color: PRIMARY,
             display: 'flex',
             alignItems: 'center',
@@ -174,23 +174,23 @@ function CalendarCard() {
             e.currentTarget.style.transform = 'scale(1)';
           }}
         >
-          <ChevronRight size={20} />
+          <ChevronRight size={22} />
         </button>
       </div>
      
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(7, 1fr)',
-        gap: 4,
-        marginBottom: 8
+        gap: 6,
+        marginBottom: 10
       }}>
         {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, index) => (
           <div key={index} style={{
             textAlign: 'center',
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: 600,
             color: '#666',
-            padding: 4
+            padding: 6
           }}>
             {day}
           </div>
@@ -200,7 +200,7 @@ function CalendarCard() {
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(7, 1fr)',
-        gap: 4,
+        gap: 6,
         flex: 1
       }}>
         {getDaysArray().map((day, index) => (
@@ -208,13 +208,13 @@ function CalendarCard() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            borderRadius: 6,
-            fontSize: 13,
+            borderRadius: 8,
+            fontSize: 14,
             fontWeight: 500,
             color: isToday(day) ? '#fff' : (day ? '#333' : 'transparent'),
             background: isToday(day) ? PRIMARY : (day ? 'transparent' : 'transparent'),
             cursor: day ? 'pointer' : 'default',
-            minHeight: 28,
+            minHeight: 32,
             transition: 'all 0.2s ease',
           }}
           onMouseEnter={(e) => {
@@ -454,8 +454,9 @@ export default function HomeEmployee() {
     <div style={{
       fontFamily: FONT,
       minHeight: '100vh',
-      padding: 24,
+      padding: '30px 40px',
       boxSizing: 'border-box',
+      backgroundColor: '#ffffff',
     }}>
       {/* Banner Notification */}
       {newTrainingBanner && newTrainingBanner.show && (
@@ -500,57 +501,68 @@ export default function HomeEmployee() {
       <div style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: 24,
-        maxWidth: 1400,
+        gap: 30,
+        maxWidth: '1800px',
         margin: '0 auto'
       }}>
         {/* TOP ROW - User Profile and Time */}
         <div style={{
           display: 'flex',
-          gap: 24
+          gap: 30,
+          alignItems: 'stretch'
         }}>
           {/* User Profile Card - Left */}
           {employeeProfile && (
             <div style={{
               flex: '1',
               background: '#fff',
-              borderRadius: 12,
-              padding: 20,
-              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              borderRadius: 16,
+              padding: 24,
+              boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
               border: '2px solid #6D2323',
               display: 'flex',
               alignItems: 'center',
-              gap: 16
+              gap: 20,
+              transition: 'all 0.3s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translateY(-2px)';
+              e.currentTarget.style.boxShadow = '0 6px 25px rgba(0,0,0,0.12)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)';
+              e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
             }}>
               <div style={{
-                width: 64,
-                height: 64,
+                width: 80,
+                height: 80,
                 borderRadius: '50%',
-                background: '#ddd',
+                background: CARD_BG,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                flexShrink: 0
+                flexShrink: 0,
+                boxShadow: '0 4px 12px rgba(109, 35, 35, 0.15)'
               }}>
-                <User size={32} color="#666" />
+                <User size={40} color={PRIMARY} />
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{
-                  color: '#6D2323',
-                  fontSize: 18,
+                  color: PRIMARY,
+                  fontSize: 22,
                   fontWeight: 700,
-                  marginBottom: 4
+                  marginBottom: 8
                 }}>
                   {employeeProfile.first_name} {employeeProfile.middle_name && employeeProfile.middle_name !== 'NA' ? employeeProfile.middle_name + ' ' : ''}{employeeProfile.last_name}
                 </div>
                 <div style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 8
+                  gap: 10
                 }}>
                   <span style={{ 
                     color: '#666', 
-                    fontSize: 13
+                    fontSize: 14
                   }}>
                     Employee Number: {maskEmployeeId(employeeProfile.employee_id, showEmployeeId)}
                   </span>
@@ -560,11 +572,19 @@ export default function HomeEmployee() {
                       background: 'none',
                       border: 'none',
                       cursor: 'pointer',
-                      padding: 0,
-                      display: 'flex'
+                      padding: 4,
+                      borderRadius: 4,
+                      display: 'flex',
+                      transition: 'all 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = 'rgba(109, 35, 35, 0.1)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = 'transparent';
                     }}
                   >
-                    {showEmployeeId ? <Eye size={14} color="#666" /> : <EyeOff size={14} color="#666" />}
+                    {showEmployeeId ? <Eye size={16} color="#666" /> : <EyeOff size={16} color="#666" />}
                   </button>
                 </div>
               </div>
@@ -574,21 +594,30 @@ export default function HomeEmployee() {
           {/* Time Card - Right */}
           <div style={{
             flex: '0 0 auto',
-            width: '200px',
+            width: '240px',
             background: '#fff',
-            borderRadius: 12,
+            borderRadius: 16,
             border: '2px solid #6d2323',
-            padding: 20,
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+            padding: 24,
+            boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 12
+            gap: 16,
+            transition: 'all 0.3s ease'
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = 'translateY(-2px)';
+            e.currentTarget.style.boxShadow = '0 6px 25px rgba(0,0,0,0.12)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
           }}>
-            <Clock size={40} color={PRIMARY} />
+            <Clock size={48} color={PRIMARY} />
             <div style={{
-              fontSize: 24,
+              fontSize: 28,
               fontWeight: 700,
               color: PRIMARY,
               textAlign: 'center'
@@ -605,17 +634,18 @@ export default function HomeEmployee() {
         {/* MIDDLE ROW - Workshop Banner and Calendar */}
         <div style={{
           display: 'flex',
-          gap: 24
+          gap: 30
         }}>
           {/* Workshop Banner - Left (2/3 width) */}
           <div style={{
-            flex: '2',
+            flex: '2.5',
             position: 'relative',
             overflow: 'hidden',
-            borderRadius: 12,
+            borderRadius: 16,
             border: '2px solid #6D2323',
-            height: 350,
-            background: '#fff'
+            height: 400,
+            background: '#fff',
+            boxShadow: '0 4px 20px rgba(0,0,0,0.08)'
           }}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
@@ -661,27 +691,27 @@ export default function HomeEmployee() {
                           left: 0,
                           right: 0,
                           background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, transparent 100%)',
-                          padding: 20,
+                          padding: 24,
                           color: '#fff',
                           transition: 'all 0.3s ease'
                         }}>
                           <div style={{
-                            fontSize: 18,
+                            fontSize: 22,
                             fontWeight: 700,
-                            marginBottom: 4
+                            marginBottom: 6
                           }}>
                             {p.program_name}
                           </div>
                           <div style={{
-                            fontSize: 14,
+                            fontSize: 16,
                             opacity: 0.9
                           }}>
                             {formatDate(p.date)} at {formatTime(p.time)}
                           </div>
                           <div style={{
-                            fontSize: 12,
+                            fontSize: 14,
                             opacity: 0.8,
-                            marginTop: 4,
+                            marginTop: 6,
                             fontStyle: 'italic'
                           }}>
                             Click to view details
@@ -697,14 +727,14 @@ export default function HomeEmployee() {
                         alignItems: 'center',
                         justifyContent: 'center',
                         flexDirection: 'column',
-                        padding: 20,
+                        padding: 24,
                         textAlign: 'center',
                         transition: 'all 0.3s ease'
                       }}>
-                        <span style={{ color: '#999', fontSize: 16, marginBottom: 8 }}>No image available</span>
-                        <span style={{ color: '#666', fontSize: 14, fontWeight: 600, marginBottom: 4 }}>{p.program_name}</span>
-                        <span style={{ color: '#999', fontSize: 12 }}>{formatDate(p.date)} at {formatTime(p.time)}</span>
-                        <span style={{ color: PRIMARY, fontSize: 12, marginTop: 8, fontStyle: 'italic' }}>Click to view details</span>
+                        <span style={{ color: '#999', fontSize: 18, marginBottom: 12 }}>No image available</span>
+                        <span style={{ color: '#666', fontSize: 18, fontWeight: 600, marginBottom: 8 }}>{p.program_name}</span>
+                        <span style={{ color: '#999', fontSize: 14 }}>{formatDate(p.date)} at {formatTime(p.time)}</span>
+                        <span style={{ color: PRIMARY, fontSize: 14, marginTop: 12, fontStyle: 'italic' }}>Click to view details</span>
                       </div>
                     )}
                   </div>
@@ -722,7 +752,7 @@ export default function HomeEmployee() {
                 onClick={() => handleSlideClick(null)}
                 >
                   <img
-                    src="https://picsum.photos/seed/workshop/800/350"
+                    src="https://picsum.photos/seed/workshop/1200/400"
                     alt="Training program"
                     style={{
                       width: '100%',
@@ -736,26 +766,26 @@ export default function HomeEmployee() {
                     left: 0,
                     right: 0,
                     background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, transparent 100%)',
-                    padding: 20,
+                    padding: 24,
                     color: '#fff'
                   }}>
                     <div style={{
-                      fontSize: 18,
+                      fontSize: 22,
                       fontWeight: 700,
-                      marginBottom: 4
+                      marginBottom: 6
                     }}>
                       Training Programs
                     </div>
                     <div style={{
-                      fontSize: 14,
+                      fontSize: 16,
                       opacity: 0.9
                     }}>
                       Explore available training opportunities
                     </div>
                     <div style={{
-                      fontSize: 12,
+                      fontSize: 14,
                       opacity: 0.8,
-                      marginTop: 4,
+                      marginTop: 6,
                       fontStyle: 'italic'
                     }}>
                       Click to view details
@@ -775,15 +805,15 @@ export default function HomeEmployee() {
                   }}
                   style={{
                     position: 'absolute',
-                    left: 16,
+                    left: 20,
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    background: 'rgba(109, 35, 35, 0.8)',
+                    background: 'rgba(109, 35, 35, 0.85)',
                     color: 'white',
                     border: 'none',
                     borderRadius: '50%',
-                    width: 40,
-                    height: 40,
+                    width: 48,
+                    height: 48,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -796,11 +826,11 @@ export default function HomeEmployee() {
                     e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'rgba(109, 35, 35, 0.8)';
+                    e.currentTarget.style.background = 'rgba(109, 35, 35, 0.85)';
                     e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
                   }}
                 >
-                  <ChevronLeft size={24} />
+                  <ChevronLeft size={28} />
                 </button>
                 <button
                   onClick={(e) => {
@@ -809,15 +839,15 @@ export default function HomeEmployee() {
                   }}
                   style={{
                     position: 'absolute',
-                    right: 16,
+                    right: 20,
                     top: '50%',
                     transform: 'translateY(-50%)',
-                    background: 'rgba(109, 35, 35, 0.8)',
+                    background: 'rgba(109, 35, 35, 0.85)',
                     color: 'white',
                     border: 'none',
                     borderRadius: '50%',
-                    width: 40,
-                    height: 40,
+                    width: 48,
+                    height: 48,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -830,21 +860,21 @@ export default function HomeEmployee() {
                     e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'rgba(109, 35, 35, 0.8)';
+                    e.currentTarget.style.background = 'rgba(109, 35, 35, 0.85)';
                     e.currentTarget.style.transform = 'translateY(-50%) scale(1)';
                   }}
                 >
-                  <ChevronRight size={24} />
+                  <ChevronRight size={28} />
                 </button>
                 
                 {/* Carousel Indicators */}
                 <div style={{
                   position: 'absolute',
-                  bottom: 16,
+                  bottom: 20,
                   left: '50%',
                   transform: 'translateX(-50%)',
                   display: 'flex',
-                  gap: 8,
+                  gap: 10,
                   zIndex: 2
                 }}>
                   {programs.map((_, index) => (
@@ -855,8 +885,8 @@ export default function HomeEmployee() {
                         setCurrentWorkshopIndex(index);
                       }}
                       style={{
-                        width: 10,
-                        height: 10,
+                        width: 12,
+                        height: 12,
                         borderRadius: '50%',
                         background: index === currentWorkshopIndex ? '#fff' : 'rgba(255,255,255,0.5)',
                         border: 'none',
@@ -864,7 +894,7 @@ export default function HomeEmployee() {
                         transition: 'all 0.3s ease',
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.transform = 'scale(1.2)';
+                        e.currentTarget.style.transform = 'scale(1.3)';
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.transform = 'scale(1)';
@@ -878,7 +908,7 @@ export default function HomeEmployee() {
 
           {/* Calendar Card - Right (1/3 width) */}
           <div style={{
-            flex: '1'
+            flex: '1.5'
           }}>
             <CalendarCard />
           </div>
@@ -887,24 +917,24 @@ export default function HomeEmployee() {
         {/* BOTTOM ROW - Quick Actions, Reminder, and Upcoming Events */}
         <div style={{
           display: 'flex',
-          gap: 24
+          gap: 30
         }}>
           {/* Quick Actions Card - Left (1/3) */}
           <div style={{
             flex: '1',
             background: '#fff',
-            borderRadius: 12,
+            borderRadius: 16,
             border: '2px solid #6d2323',
-            padding: 20,
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+            padding: 24,
+            boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
             display: 'flex',
             flexDirection: 'column'
           }}>
             <h3 style={{
               color: PRIMARY,
-              fontSize: 18,
+              fontSize: 20,
               fontWeight: 700,
-              marginBottom: 16,
+              marginBottom: 20,
               marginTop: 0
             }}>
               Quick Actions
@@ -914,7 +944,7 @@ export default function HomeEmployee() {
               display: 'grid',
               gridTemplateColumns: 'repeat(2, 1fr)',
               gridTemplateRows: 'repeat(2, 1fr)',
-              gap: 12,
+              gap: 16,
               flex: 1
             }}>
               <button
@@ -926,23 +956,25 @@ export default function HomeEmployee() {
                   justifyContent: 'center',
                   background: 'transparent',
                   border: '2px solid #6d2323',
-                  padding: 16,
-                  borderRadius: 8,
+                  padding: 20,
+                  borderRadius: 12,
                   cursor: 'pointer',
                   fontFamily: FONT,
                   transition: 'all 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.backgroundColor = 'rgba(109, 35, 35, 0.1)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.transform = 'translateY(-3px)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(109,35,35,0.15)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = 'transparent';
                   e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
                 }}
               >
-                <Bell size={24} color={PRIMARY} style={{ marginBottom: 8 }} />
-                <span style={{ color: '#333', fontSize: 13, fontWeight: 500 }}>Notifications</span>
+                <Bell size={28} color={PRIMARY} style={{ marginBottom: 12 }} />
+                <span style={{ color: '#333', fontSize: 14, fontWeight: 500 }}>Notifications</span>
               </button>
              
               <button
@@ -954,23 +986,25 @@ export default function HomeEmployee() {
                   justifyContent: 'center',
                   background: 'transparent',
                   border: '2px solid #6d2323',
-                  padding: 16,
-                  borderRadius: 8,
+                  padding: 20,
+                  borderRadius: 12,
                   cursor: 'pointer',
                   fontFamily: FONT,
                   transition: 'all 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.backgroundColor = 'rgba(109, 35, 35, 0.1)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.transform = 'translateY(-3px)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(109,35,35,0.15)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = 'transparent';
                   e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
                 }}
               >
-                <FileText size={24} color={PRIMARY} style={{ marginBottom: 8 }} />
-                <span style={{ color: '#333', fontSize: 13, fontWeight: 500, textAlign: 'center' }}>Training Registration</span>
+                <FileText size={28} color={PRIMARY} style={{ marginBottom: 12 }} />
+                <span style={{ color: '#333', fontSize: 14, fontWeight: 500, textAlign: 'center' }}>Training Registration</span>
               </button>
              
               <button
@@ -982,23 +1016,25 @@ export default function HomeEmployee() {
                   justifyContent: 'center',
                   background: 'transparent',
                   border: '2px solid #6d2323',
-                  padding: 16,
-                  borderRadius: 8,
+                  padding: 20,
+                  borderRadius: 12,
                   cursor: 'pointer',
                   fontFamily: FONT,
                   transition: 'all 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.backgroundColor = 'rgba(109, 35, 35, 0.1)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.transform = 'translateY(-3px)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(109,35,35,0.15)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = 'transparent';
                   e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
                 }}
               >
-                <CheckSquare size={24} color={PRIMARY} style={{ marginBottom: 8 }} />
-                <span style={{ color: '#333', fontSize: 13, fontWeight: 500 }}>Evaluation</span>
+                <CheckSquare size={28} color={PRIMARY} style={{ marginBottom: 12 }} />
+                <span style={{ color: '#333', fontSize: 14, fontWeight: 500 }}>Evaluation</span>
               </button>
              
               <button
@@ -1010,23 +1046,25 @@ export default function HomeEmployee() {
                   justifyContent: 'center',
                   background: 'transparent',
                   border: '2px solid #6d2323',
-                  padding: 16,
-                  borderRadius: 8,
+                  padding: 20,
+                  borderRadius: 12,
                   cursor: 'pointer',
                   fontFamily: FONT,
                   transition: 'all 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.backgroundColor = 'rgba(109, 35, 35, 0.1)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.transform = 'translateY(-3px)';
+                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(109,35,35,0.15)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.backgroundColor = 'transparent';
                   e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
                 }}
               >
-                <Settings size={24} color={PRIMARY} style={{ marginBottom: 8 }} />
-                <span style={{ color: '#333', fontSize: 13, fontWeight: 500 }}>Settings</span>
+                <Settings size={28} color={PRIMARY} style={{ marginBottom: 12 }} />
+                <span style={{ color: '#333', fontSize: 14, fontWeight: 500 }}>Settings</span>
               </button>
             </div>
           </div>
@@ -1035,36 +1073,36 @@ export default function HomeEmployee() {
           <div style={{
             flex: '1',
             background: CARD_BG,
-            borderRadius: 12,
-            padding: 20,
-            border: `2px solid ${DARK_RED}`,
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+            borderRadius: 16,
+            padding: 24,
+            border: `2px solid ${PRIMARY}`,
+            boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
             display: 'flex',
             flexDirection: 'column',
-            height: '300px'
+            height: '320px'
           }}>
             <div style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              marginBottom: 16
+              marginBottom: 20
             }}>
               <h3 style={{
-                color: DARK_RED,
-                fontSize: 18,
+                color: PRIMARY,
+                fontSize: 20,
                 fontWeight: 700,
                 margin: 0
               }}>
                 Reminder
               </h3>
-              <AlarmClock size={20} color={DARK_RED} />
+              <AlarmClock size={24} color={PRIMARY} />
             </div>
            
             <div style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: 12,
-              height: 'calc(100% - 40px)',
+              gap: 16,
+              height: 'calc(100% - 50px)',
               overflowY: 'auto',
               paddingRight: '5px'
             }}>
@@ -1075,14 +1113,14 @@ export default function HomeEmployee() {
                       key={reminder.id}
                       style={{
                         background: '#fff',
-                        border: `2px solid ${DARK_RED}`,
-                        borderRadius: 8,
-                        padding: 12,
+                        border: `2px solid ${PRIMARY}`,
+                        borderRadius: 12,
+                        padding: 16,
                         transition: 'all 0.2s ease',
                       }}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.transform = 'translateX(4px)';
-                        e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+                        e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.transform = 'translateX(0)';
@@ -1090,14 +1128,14 @@ export default function HomeEmployee() {
                       }}
                     >
                       <div style={{
-                        color: DARK_RED,
-                        fontSize: 14,
+                        color: PRIMARY,
+                        fontSize: 16,
                         fontWeight: 600,
-                        marginBottom: 4
+                        marginBottom: 6
                       }}>
                         {reminder.program_name}
                       </div>
-                      <div style={{ color: '#666', fontSize: 13 }}>
+                      <div style={{ color: '#666', fontSize: 14 }}>
                         {new Date(reminder.date).toDateString() === new Date().toDateString()
                           ? `Today at ${formatTime(reminder.time)}`
                           : formatDate(reminder.date) + ' at ' + formatTime(reminder.time)}
@@ -1111,13 +1149,13 @@ export default function HomeEmployee() {
                       style={{
                         background: '#fff',
                         border: `2px solid #ffc107`,
-                        borderRadius: 8,
-                        padding: 12,
+                        borderRadius: 12,
+                        padding: 16,
                         transition: 'all 0.2s ease',
                       }}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.transform = 'translateX(4px)';
-                        e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+                        e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.transform = 'translateX(0)';
@@ -1126,14 +1164,14 @@ export default function HomeEmployee() {
                     >
                       <div style={{
                         color: '#856404',
-                        fontSize: 14,
+                        fontSize: 16,
                         fontWeight: 600,
-                        marginBottom: 4
+                        marginBottom: 6
                       }}>
                         {reminder.program_name}
                       </div>
-                      <div style={{ color: '#856404', fontSize: 13 }}>
-                        Please complete the evaluation form
+                      <div style={{ color: '#856404', fontSize: 14 }}>
+                        Please complete evaluation form
                       </div>
                     </div>
                   ))}
@@ -1141,7 +1179,7 @@ export default function HomeEmployee() {
               ) : (
                 <div style={{
                   color: '#666',
-                  fontSize: 14,
+                  fontSize: 16,
                   textAlign: 'center',
                   padding: 24
                 }}>
@@ -1155,23 +1193,23 @@ export default function HomeEmployee() {
           <div style={{
             flex: '1',
             background: CARD_BG,
-            borderRadius: 12,
-            padding: 20,
-            border: `2px solid ${DARK_RED}`,
-            boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+            borderRadius: 16,
+            padding: 24,
+            border: `2px solid ${PRIMARY}`,
+            boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
             display: 'flex',
             flexDirection: 'column',
-            height: '300px'
+            height: '320px'
           }}>
             <div style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              marginBottom: 16
+              marginBottom: 20
             }}>
               <h3 style={{
-                color: DARK_RED,
-                fontSize: 18,
+                color: PRIMARY,
+                fontSize: 20,
                 fontWeight: 700,
                 margin: 0
               }}>
@@ -1183,11 +1221,11 @@ export default function HomeEmployee() {
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  padding: 0,
+                  padding: 4,
+                  borderRadius: 4,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  borderRadius: '50%',
                   transition: 'all 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
@@ -1199,15 +1237,15 @@ export default function HomeEmployee() {
                   e.currentTarget.style.transform = 'scale(1)';
                 }}
               >
-                <Calendar size={20} color={DARK_RED} />
+                <Calendar size={24} color={PRIMARY} />
               </button>
             </div>
            
             <div style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: 12,
-              height: 'calc(100% - 40px)',
+              gap: 16,
+              height: 'calc(100% - 50px)',
               overflowY: 'auto',
               paddingRight: '5px'
             }}>
@@ -1218,9 +1256,9 @@ export default function HomeEmployee() {
                     onClick={() => handleEventClick(event)}
                     style={{
                       background: '#fff',
-                      border: `2px solid ${DARK_RED}`,
-                      borderRadius: 8,
-                      padding: 12,
+                      border: `2px solid ${PRIMARY}`,
+                      borderRadius: 12,
+                      padding: 16,
                       textAlign: 'left',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
@@ -1229,23 +1267,25 @@ export default function HomeEmployee() {
                     onMouseEnter={(e) => {
                       e.currentTarget.style.background = '#f8f9fa';
                       e.currentTarget.style.transform = 'translateX(4px)';
+                      e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.background = '#fff';
                       e.currentTarget.style.transform = 'translateX(0)';
+                      e.currentTarget.style.boxShadow = 'none';
                     }}
                   >
                     <div style={{
-                      color: DARK_RED,
-                      fontSize: 14,
+                      color: PRIMARY,
+                      fontSize: 16,
                       fontWeight: 600,
-                      marginBottom: 4
+                      marginBottom: 6
                     }}>
                       {event.program_name}
                     </div>
                     <div style={{
                       color: '#666',
-                      fontSize: 13
+                      fontSize: 14
                     }}>
                       {formatDate(event.date)} at {formatTime(event.time)}
                     </div>
@@ -1254,7 +1294,7 @@ export default function HomeEmployee() {
               ) : (
                 <div style={{
                   color: '#666',
-                  fontSize: 14,
+                  fontSize: 16,
                   textAlign: 'center',
                   padding: 24
                 }}>
@@ -1283,7 +1323,7 @@ export default function HomeEmployee() {
         <div style={{ 
           position: 'fixed', 
           inset: 0, 
-          background: 'rgba(0,0,0,0.5)', 
+          background: 'rgba(0,0,0,0.6)', 
           display: 'flex', 
           alignItems: 'center', 
           justifyContent: 'center', 
@@ -1291,33 +1331,33 @@ export default function HomeEmployee() {
         }}>
           <div style={{ 
             background: '#fff', 
-            borderRadius: 12, 
-            padding: 24, 
-            width: 720, 
+            borderRadius: 16, 
+            padding: 32, 
+            width: 800, 
             maxWidth: '90vw', 
-            maxHeight: '80vh', 
+            maxHeight: '85vh', 
             overflowY: 'auto', 
-            boxShadow: '0 10px 30px rgba(0,0,0,0.3)', 
+            boxShadow: '0 20px 60px rgba(0,0,0,0.3)', 
             position: 'relative' 
           }}>
             <button 
               onClick={() => setOpenDetails(null)} 
               style={{ 
                 position: 'absolute', 
-                top: 16, 
-                right: 16, 
+                top: 20, 
+                right: 20, 
                 background: 'none', 
                 border: 'none', 
                 cursor: 'pointer', 
                 color: PRIMARY,
-                fontSize: 24,
+                fontSize: 28,
                 fontWeight: 700,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 borderRadius: '50%',
-                width: 32,
-                height: 32,
+                width: 40,
+                height: 40,
                 transition: 'all 0.2s ease',
               }}
               onMouseEnter={(e) => {
@@ -1331,17 +1371,17 @@ export default function HomeEmployee() {
             >
               ✕
             </button>
-            <div style={{ color: PRIMARY, fontWeight: 700, fontSize: 24, marginBottom: 16 }}>
+            <div style={{ color: PRIMARY, fontWeight: 700, fontSize: 28, marginBottom: 20 }}>
               {openDetails.program_name}
             </div>
             {openDetails.upload_photo && (
-              <div style={{ marginBottom: 16 }}>
+              <div style={{ marginBottom: 20 }}>
                 <img 
                   src={`http://localhost:5000/uploads/${openDetails.upload_photo}`} 
                   alt="program" 
                   style={{ 
                     width: '100%', 
-                    borderRadius: 8, 
+                    borderRadius: 12, 
                     border: '1px solid #eee', 
                     objectFit: 'cover' 
                   }} 
@@ -1351,39 +1391,39 @@ export default function HomeEmployee() {
             <div style={{ 
               display: 'flex', 
               flexDirection: 'column', 
-              gap: 12, 
-              marginBottom: 16, 
-              fontSize: 14, 
+              gap: 16, 
+              marginBottom: 20, 
+              fontSize: 16, 
               color: '#333' 
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Calendar size={16} color={PRIMARY} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <Calendar size={20} color={PRIMARY} />
                 <div>{formatDate(openDetails.date)}</div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Clock size={16} color={PRIMARY} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <Clock size={20} color={PRIMARY} />
                 <div>{formatTime(openDetails.time)}</div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <MapPin size={16} color={PRIMARY} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <MapPin size={20} color={PRIMARY} />
                 <div>{openDetails.venue || '—'}</div>
               </div>
               {openDetails.department && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <HeartHandshake size={16} color={PRIMARY} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <HeartHandshake size={20} color={PRIMARY} />
                   <div>{openDetails.department}</div>
                 </div>
               )}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <User size={16} color={PRIMARY} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <User size={20} color={PRIMARY} />
                 <div>{openDetails.instructor || '—'}</div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Users size={16} color={PRIMARY} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <Users size={20} color={PRIMARY} />
                 <div>{openDetails.max_participants || '—'} max participants</div>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Info size={16} color={PRIMARY} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <Info size={20} color={PRIMARY} />
                 <div>{openDetails.mode}</div>
               </div>
             </div>
@@ -1399,15 +1439,46 @@ export default function HomeEmployee() {
                 <div
                   className="rich-content"
                   style={{ 
-                    background: '#f8f9fa', 
+                    background: CARD_BG, 
                     border: '1px solid #eee', 
-                    borderRadius: 8, 
-                    padding: 16 
+                    borderRadius: 12, 
+                    padding: 20 
                   }}
                   dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(openDetails.description) }}
                 />
               </>
             )}
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
+              <button
+                onClick={() => {
+                  setOpenRegister(openDetails);
+                  setOpenDetails(null);
+                }}
+                style={{
+                  backgroundColor: PRIMARY,
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: 10,
+                  padding: '14px 32px',
+                  fontSize: 16,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = SECONDARY;
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(109, 35, 35, 0.3)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = PRIMARY;
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
+                }}
+              >
+                Register for Training
+              </button>
+            </div>
           </div>
         </div>
       )}

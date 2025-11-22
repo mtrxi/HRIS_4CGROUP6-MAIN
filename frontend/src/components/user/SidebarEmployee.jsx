@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Settings, LogOut, Bell, FileSpreadsheet, ClipboardCheck, Lock, Unlock} from 'lucide-react';
+import { Home, Settings, LogOut, Bell, FileSpreadsheet, ClipboardCheck, Lock, Unlock } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 
@@ -29,7 +29,9 @@ export default function SidebarEmployee({ expanded, setExpanded, headerHeight = 
       const res = await fetch(`http://localhost:5000/api/notifications/employee?user_id=${encodeURIComponent(user.id)}&limit=200`);
       if (res.ok) {
         const data = await res.json();
-        setNotificationCount(Array.isArray(data) ? data.length : 0);
+        // Only count UNREAD notifications
+        const unreadCount = Array.isArray(data) ? data.filter(n => !n.read).length : 0;
+        setNotificationCount(unreadCount);
       }
     } catch (err) {
       console.error('Failed to load notification count:', err);
@@ -38,6 +40,12 @@ export default function SidebarEmployee({ expanded, setExpanded, headerHeight = 
 
   useEffect(() => {
     loadNotificationCount();
+
+    // Listen for notification updates from the NotificationEmployee component
+    const handleNotificationUpdate = (event) => {
+      setNotificationCount(event.detail.count);
+    };
+    window.addEventListener('notifications:updated', handleNotificationUpdate);
 
     const user = JSON.parse(localStorage.getItem('user') || 'null');
     if (!user?.id) return;
@@ -51,7 +59,9 @@ export default function SidebarEmployee({ expanded, setExpanded, headerHeight = 
         if (data.type === 'new_notification') {
           setNotificationCount(prev => prev + 1);
         } else if (data.type === 'notifications_updated') {
-          setNotificationCount(data.data.length);
+          // Only count UNREAD notifications
+          const unreadCount = Array.isArray(data.data) ? data.data.filter(n => !n.read).length : 0;
+          setNotificationCount(unreadCount);
         } else if (data.type === 'connected') {
           console.log('SSE connected successfully');
           loadNotificationCount();
@@ -76,6 +86,7 @@ export default function SidebarEmployee({ expanded, setExpanded, headerHeight = 
 
     return () => {
       eventSource.close();
+      window.removeEventListener('notifications:updated', handleNotificationUpdate);
     };
   }, []);
 
@@ -99,12 +110,11 @@ export default function SidebarEmployee({ expanded, setExpanded, headerHeight = 
     navigate("/login", { replace: true });
   };
 
-  // Handler for toggling lock
   const handleToggleLock = () => {
     const newLockState = !manualExpand;
     setManualExpand(newLockState);
     if (newLockState) {
-      setExpanded(true); // Ensure sidebar is open when locked
+      setExpanded(true);
     }
   };
 
@@ -152,50 +162,30 @@ export default function SidebarEmployee({ expanded, setExpanded, headerHeight = 
             marginRight: expanded ? 12 : 0,
           }}
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill={SIDEBAR_BG}
-          >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill={SIDEBAR_BG}>
             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
           </svg>
         </div>
         {expanded && (
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-            <span style={{ color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' }}>
-              EARIST HR
-            </span>
-            <span style={{ color: '#FFFFFF', fontSize: 13 }}>
-              Employee Panel
-            </span>
+            <span style={{ color: '#FFFFFF', fontSize: 15, fontWeight: 'bold' }}>EARIST HR</span>
+            <span style={{ color: '#FFFFFF', fontSize: 13 }}>Employee Panel</span>
           </div>
         )}
-        {/* Lock/Unlock Icon - only visible when expanded */}
         {expanded && (
           <div
             onClick={handleToggleLock}
-            style={{
-              cursor: 'pointer',
-              padding: '8px',
-              borderRadius: '4px',
-              display: 'flex',
-              alignItems: 'center',
-              transition: 'background-color 0.2s'
-            }}
+            style={{ cursor: 'pointer', padding: '8px', borderRadius: '4px', display: 'flex', alignItems: 'center', transition: 'background-color 0.2s' }}
             onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)'}
             onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
           >
-            {React.cloneElement(
-              manualExpand ? <Lock size={20} /> : <Unlock size={20} />,
-              { color: '#FFFFFF', strokeWidth: 2 }
-            )}
+            {React.cloneElement(manualExpand ? <Lock size={20} /> : <Unlock size={20} />, { color: '#FFFFFF', strokeWidth: 2 })}
           </div>
         )}
       </div>
       
       {/* Menu Items */}
-      {menuItems.map((item, idx) => {
+      {menuItems.map((item) => {
         const isActive = location.pathname === item.path || (item.label === 'Home' && location.pathname === '/dashboard_employee');
         const isNotification = item.label === 'Notification';
         
@@ -204,9 +194,9 @@ export default function SidebarEmployee({ expanded, setExpanded, headerHeight = 
             key={item.label}
             onClick={() => handleNav(item.path, item.type)}
             style={{
-              display: 'flex', // Changed from grid to flex
+              display: 'flex',
               alignItems: 'center',
-              justifyContent: expanded ? 'flex-start' : 'center', // Added this line
+              justifyContent: expanded ? 'flex-start' : 'center',
               width: expanded ? 230 : 56,
               height: 56,
               margin: '2px 0',
@@ -218,10 +208,10 @@ export default function SidebarEmployee({ expanded, setExpanded, headerHeight = 
               fontWeight: 500,
               fontSize: 15,
               fontFamily: FONT,
-              transition: 'background 0.2s, color 0.2s', // Simplified transition
+              transition: 'background 0.2s, color 0.2s',
               marginLeft: 0,
               position: 'relative',
-              gap: expanded ? 12 : 0, // Changed from columnGap to gap
+              gap: expanded ? 12 : 0,
             }}
             onMouseEnter={(e) => {
               if (!isActive) {
@@ -237,10 +227,7 @@ export default function SidebarEmployee({ expanded, setExpanded, headerHeight = 
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 28, position: 'relative' }}>
-              {/* Clone the icon and ensure it has the right color */}
-              {React.cloneElement(item.icon, {
-                style: { transition: 'color 0.2s' }
-              })}
+              {React.cloneElement(item.icon, { style: { transition: 'color 0.2s' } })}
               {isNotification && notificationCount > 0 && (
                 <div style={{
                   position: 'absolute',
@@ -262,11 +249,7 @@ export default function SidebarEmployee({ expanded, setExpanded, headerHeight = 
                 </div>
               )}
             </div>
-            {expanded && (
-              <span style={{ whiteSpace: 'nowrap' }}>
-                {item.label}
-              </span>
-            )}
+            {expanded && <span style={{ whiteSpace: 'nowrap' }}>{item.label}</span>}
           </div>
         );
       })}
